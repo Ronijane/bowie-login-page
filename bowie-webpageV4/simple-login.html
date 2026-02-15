@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bowie Website</title>
+    <style>
+        /* 1. Define Theme Variables */
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --input-border: #dddddd;
+            --accent-color: #007bff;
+            --accent-hover: #0056b3;
+            --loader-dots: #514b82; /* Your custom spinner color */
+            --overlay-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        /* 2. Dark Mode Overrides */
+        body.dark-mode {
+            --bg-color: #18191a;
+            --card-bg: #242526;
+            --text-main: #e4e6eb;
+            --text-sub: #b0b3b8;
+            --input-border: #3a3b3c;
+            --accent-color: #4599ff;
+            --overlay-bg: rgba(24, 25, 26, 0.9);
+        }
+
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-main);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .theme-toggle button {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--input-border);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 { margin-bottom: 1.5rem; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .forgot-password {
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            margin-top: -0.5rem;
+        }
+
+        .forgot-password:hover { text-decoration: underline; }
+
+        .signin-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .signin-btn:hover { background-color: var(--accent-hover); }
+
+        #statusMessage {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-height: 1.2rem;
+        }
+        
+        .signup-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        .signup-text a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- CUSTOM SPINNER OVERLAY --- */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay-bg);
+            backdrop-filter: blur(5px);
+            display: none; /* Hidden by JS */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        /* The Custom "l18" Loader */
+        .loader {
+            width: 50px;
+            aspect-ratio: 1;
+            --c: no-repeat radial-gradient(farthest-side, var(--loader-dots) 92%, #0000);
+            background: 
+                var(--c) 50%  0, 
+                var(--c) 50%  100%, 
+                var(--c) 100% 50%, 
+                var(--c) 0    50%;
+            background-size: 10px 10px;
+            animation: l18 1s infinite;
+            position: relative;
+        }
+
+        .loader::before {    
+            content: "";
+            position: absolute;
+            inset: 0;
+            margin: 3px;
+            background: repeating-conic-gradient(#0000 0 35deg, var(--loader-dots) 0 90deg);
+            -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 0);
+            border-radius: 50%;
+        }
+
+        @keyframes l18 { 
+            100% { transform: rotate(.5turn); } 
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--loader-dots);
+        }
+        
+            /* --- SIGN IN BUTTON LOADER --- */
+        .signin-btn {
+            position: relative;
+        }
+
+        .signin-btn .btn-text {
+            display: inline-block;
+        }
+
+        .signin-btn.loading .btn-text {
+            display: none;
+        }
+
+        .signin-btn .btn-loader {
+            display: none;
+        }
+
+        .signin-btn.loading .btn-loader {
+            display: block;
+            margin: auto;
+        }
+
+        /* Loader animation */
+        .btn-loader {
+        width: 120px;
+        height: 22px;
+        border-radius: 20px;
+        color: #514b82;
+        border: 2px solid;
+        position: relative;
+        }
+
+        .btn-loader::before {
+        content: "";
+        position: absolute;
+        margin: 2px;
+        inset: 0 100% 0 0;
+        border-radius: inherit;
+        background: currentColor;
+        animation: l6 2s infinite;
+        }
+
+        @keyframes l6 {
+            100% { inset: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-toggle">
+        <button id="toggleBtn">Toggle Light Mode</button>
+    </div>
+
+    <div class="login-container">
+        <h2>Welcome Back!</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            
+            <a href="#" class="forgot-password">Forgot password?</a>
+            
+            <button type="submit" class="signin-btn" id="signinBtn">
+                <span class="btn-text">Sign In</span>
+                <div class="btn-loader"></div>
+            </button>
+        </form>
+        
+        <div id="statusMessage"></div>
+        
+        <p class="signup-text">
+            Don't have an account? <a href="signup.html" id="signupBtn">Sign up</a>
+        </p>
+    </div>
+
+    <div id="loadingOverlay">
+        <div class="loader"></div>
+        <p class="loading-text" id="loadingText">Preparing Signup...</p>
+    </div>
+
+        <script>
+    // --- 1. DARK MODE LOGIC ---
+        const toggleBtn = document.getElementById('toggleBtn');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+
+        const updateBtnText = () => {
+            toggleBtn.innerText = body.classList.contains('dark-mode')
+                ? "Toggle Light Mode"
+                : "Toggle Dark Mode";
+        };
+
+        if (savedTheme === 'dark') body.classList.add('dark-mode');
+        updateBtnText();
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            localStorage.setItem(
+                'theme',
+                body.classList.contains('dark-mode') ? 'dark' : 'light'
+            );
+            updateBtnText();
+        });
+
+        // --- 2. SHARED LOADING OVERLAY ---
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadingText = document.getElementById('loadingText');
+
+        const showLoader = (text) => {
+            loadingText.innerText = text;
+            loadingOverlay.style.display = 'flex';
+        };
+
+        const hideLoader = () => {
+            loadingOverlay.style.display = 'none';
+        };
+
+        // --- 3. SIGNUP REDIRECT ---
+        const signupBtn = document.getElementById('signupBtn');
+
+        signupBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoader("Preparing Signup...");
+
+            setTimeout(() => {
+                window.location.href = 'signup.html';
+            }, 1500);
+        });
+
+        // --- 4. LOGIN API ---
+    const loginForm = document.getElementById('loginForm');
+    const statusMessage = document.getElementById('statusMessage');
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        showLoader("Signing you in...");
+        statusMessage.innerText = "";
+
+        try {
+            const response = await fetch('/login', {   // ✅ NO IP, NO PORT
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json' 
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            let result = {};
+            try {
+                result = await response.json();
+            } catch (err) {
+                console.warn("Response is not JSON");
+            }
+
+            if (response.ok) {
+                statusMessage.innerText = "✅ Login successful!";
+                statusMessage.style.color = "#28a745";
+
+                setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 1200);
+            } else {
+                hideLoader();
+                statusMessage.innerText = "❌ " + (result.message || "Login failed");
+                statusMessage.style.color = "#dc3545";
+            }
+
+        } catch (error) {
+            hideLoader();
+            statusMessage.innerText = "❌ Backend unreachable";
+            statusMessage.style.color = "#dc3545";
+            console.error("Network error:", error);
+        }
+    });
+
+    </script>
+</body>
+</html>

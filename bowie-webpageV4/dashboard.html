@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Daily Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f9; /* soft white-gray */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 25px;
+      max-width: 900px;
+    }
+
+    .app {
+      text-decoration: none;
+      color: #333;
+      background: white;
+      padding: 25px 15px;
+      border-radius: 15px;
+      transition: 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .app:hover {
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .app i, .app img {
+      font-size: 40px;
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      transition: 0.25s ease;
+    }
+
+    .app span {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .icon-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    /* Brand Glow Effects */
+    .youtube:hover i,
+    .youtube:hover img { filter: drop-shadow(0 0 15px #FF0000); }
+
+    .facebook:hover i { filter: drop-shadow(0 0 15px #1877F2); }
+
+    .spotify:hover i { filter: drop-shadow(0 0 15px #1DB954); }
+
+    .steam:hover img { filter: drop-shadow(0 0 15px #000099); }
+
+    .twitch:hover i { filter: drop-shadow(0 0 15px #9146FF); }
+
+    .github:hover i { filter: drop-shadow(0 0 15px #000000); }
+
+    .w3:hover i { filter: drop-shadow(0 0 15px #04AA6D); }
+
+    .chrome:hover img { filter: drop-shadow(0 0 15px #4285F4); }
+
+    .brave:hover img { filter: drop-shadow(0 0 15px #fb542b); }
+
+    /* New apps */
+    .vlc:hover img { filter: drop-shadow(0 0 15px #FF8800); }
+    .docker:hover img { filter: drop-shadow(0 0 15px #2496ED); }
+    .vmware:hover img { filter: drop-shadow(0 0 15px #ffff00); }
+    .riot:hover img { filter: drop-shadow(0 0 15px #FF4655); }
+    .virtualbox:hover img { filter: drop-shadow(0 0 15px #183A9E); }
+    .telegram:hover img { filter: drop-shadow(0 0 15px #0088CC); }
+    .gmail:hover img { filter: drop-shadow(0 0 15px #D3F527); }
+    .chatgpt:hover img { filter: drop-shadow(0 0 15px #414242); }
+    .gemini:hover img { filter: drop-shadow(0 0 15px #00BFA5); }
+    .linkedin:hover img { filter: drop-shadow(0 0 15px #0077B5); }
+    .nike:hover img { filter: drop-shadow(0 0 15px #111111); }
+    .liquipedia:hover img { filter: drop-shadow(0 0 15px #1E90FF); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>⚙️ My Daily Apps</h1>
+
+  <div class="grid">
+
+    <!-- Existing apps -->
+    <a href="https://youtube.com" target="_blank" class="app youtube">
+      <i class="fab fa-youtube" style="color:#FF0000;"></i>
+      <span>YouTube</span>
+    </a>
+
+    <a href="https://facebook.com" target="_blank" class="app facebook">
+      <i class="fab fa-facebook" style="color:#1877F2;"></i>
+      <span>Facebook</span>
+    </a>
+
+    <a href="https://spotify.com" target="_blank" class="app spotify">
+      <i class="fab fa-spotify" style="color:#1DB954;"></i>
+      <span>Spotify</span>
+    </a>
+
+    <a href="https://store.steampowered.com" target="_blank" class="app steam">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" 
+           alt="Steam" 
+           class="icon-img">
+      <span>Steam</span>
+    </a>
+
+    <a href="https://twitch.tv" target="_blank" class="app twitch">
+      <i class="fab fa-twitch" style="color:#9146FF;"></i>
+      <span>Twitch</span>
+    </a>
+
+    <a href="https://github.com" target="_blank" class="app github">
+      <i class="fab fa-github" style="color:#000000;"></i>
+      <span>GitHub</span>
+    </a>
+
+    <a href="https://w3schools.com" target="_blank" class="app w3">
+      <i class="fas fa-code" style="color:#04AA6D;"></i>
+      <span>W3Schools</span>
+    </a>
+
+    <a href="https://brave.com" target="_blank" class="app brave">
+      <img src="https://brave.com/static-assets/images/brave-logo-sans-text.svg"
+           alt="Brave"
+           class="icon-img">
+      <span>Brave</span>
+    </a>
+
+    <a href="https://google.com/chrome" target="_blank" class="app chrome">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Google_Chrome_icon_%282011%29.png" 
+           alt="Chrome" 
+           class="icon-img">
+      <span>Chrome</span>
+    </a>
+
+    <!-- New apps -->
+    <a href="vlc://" target="_blank" class="app vlc">
+      <img src="https://img.icons8.com/?size=100&id=13445&format=png&color=000000" alt="VLC" class="icon-img">
+      <span>VLC</span>
+    </a>
+
+    <a href="https://hub.docker.com/" target="_blank" class="app docker">
+      <img src="https://img.icons8.com/?size=100&id=cdYUlRaag9G9&format=png&color=000000" alt="Docker" class="icon-img">
+      <span>Docker</span>
+    </a>
+
+    <a href="https://www.vmware.com/products/workstation-pro.html" target="_blank" class="app vmware">
+      <img src="https://img.icons8.com/?size=100&id=ICsxwkCBZGfj&format=png&color=000000" alt="VMware" class="icon-img">
+      <span>VMware</span>
+    </a>
+
+
+    <a href="https://www.riotgames.com/en" target="_blank" class="app riot">
+      <img src="https://img.icons8.com/?size=100&id=V1Ja402KSwyz&format=png&color=000000" alt="Riot" class="icon-img">
+      <span>Riot</span>
+    </a>
+
+    <a href="https://www.virtualbox.org/" target="_blank" class="app virtualbox">
+      <img src="https://img.icons8.com/?size=100&id=38792&format=png&color=000000" alt="VirtualBox" class="icon-img">
+      <span>VirtualBox</span>
+    </a>
+
+    <a href="https://telegram.org/" target="_blank" class="app telegram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="icon-img">
+      <span>Telegram</span>
+    </a>
+
+    <a href="https://gmail.com" target="_blank" class="app gmail">
+      <img src="https://img.icons8.com/?size=100&id=P7UIlhbpWzZm&format=png&color=000000" alt="Gmail" class="icon-img">
+      <span>Gmail</span>
+    </a>
+
+    <a href="https://chat.openai.com" target="_blank" class="app chatgpt">
+      <img src="https://img.icons8.com/?size=100&id=FBO05Dys9QCg&format=png&color=000000" alt="ChatGPT" class="icon-img">
+      <span>ChatGPT</span>
+    </a>
+
+    <a href="https://gemini.google.com/" target="_blank" class="app gemini">
+      <img src="https://img.icons8.com/?size=100&id=17949&format=png&color=000000" alt="Gemini" class="icon-img">
+      <span>Gemini</span>
+    </a>
+
+    <a href="https://linkedin.com" target="_blank" class="app linkedin">
+      <img src="https://img.icons8.com/?size=100&id=13930&format=png&color=000000" alt="LinkedIn" class="icon-img">
+      <span>LinkedIn</span>
+    </a>
+
+    <a href="https://www.nike.com/ph/" target="_blank" class="app nike">
+      <img src="https://img.icons8.com/?size=100&id=16647&format=png&color=000000" alt="Nike" class="icon-img">
+      <span>Nike</span>
+    </a>    
+
+    <a href="https://liquipedia.net/dota2/" target="_blank" class="app liquipedia">
+      <img src="https://static.wikia.nocookie.net/logopedia/images/9/9d/Liquipedia_2017_%28Icon%29.svg/revision/latest?cb=20220919195027" alt="Liquipedia" class="icon-img">
+      <span>Liquipedia</span>
+    </a>   
+  </div>
+</div>
+
+</body>
+</html>
+
