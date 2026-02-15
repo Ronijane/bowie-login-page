@@ -80,7 +80,27 @@
       object-fit: contain;
       margin-bottom: 10px;
     }
+    /* Sign out button */
+    .sign-out {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #e20d49;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s ease;
+      text-decoration: none;
+    }
 
+    .sign-out:hover {
+      background: #525050;
+      transform: scale(1.05);
+    }
+    
     /* Brand Glow Effects */
     .youtube:hover i,
     .youtube:hover img { filter: drop-shadow(0 0 15px #FF0000); }
@@ -117,6 +137,23 @@
   </style>
 </head>
 <body>
+
+<a href="#" class="sign-out" id="signOutBtn">Sign Out</a>
+
+<script>
+  const signOutBtn = document.getElementById('signOutBtn');
+
+  signOutBtn.addEventListener('click', function(event) {
+    event.preventDefault(); // prevent default link behavior
+
+    // 1️⃣ Clear session/local storage (optional)
+    sessionStorage.clear();
+    localStorage.clear();
+
+    // 2️⃣ Redirect to login page
+    window.location.href = 'simple-login.html';
+  });
+</script>
 
 <div class="container">
   <h1>⚙️ My Daily Apps</h1>
@@ -241,4 +278,5 @@
 
 </body>
 </html>
+
 
