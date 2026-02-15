@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-backend
+  namespace: login-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-backend
+  template:
+    metadata:
+      labels:
+        app: flask-backend
+    spec:
+      containers:
+      - name: flask
+        # This would be the Python image you built earlier
+        image: bowiedog/bowie-webpage:v14-backend
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: db-host
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: db-name 
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: mysql-user
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: db-password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-backend-service
+  namespace: login-project
+spec:
+  type: NodePort
+  selector:
+    app: flask-backend
+  ports:
+    - protocol: TCP
+      port: 5000     # Port inside the cluster
+      targetPort: 5000 # Port on the Flask container

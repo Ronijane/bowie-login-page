@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: login-project
+data:
+  db-name: "user_db"
+  db-host: "mysql" # This matches the metadata.name of your MySQL Service
